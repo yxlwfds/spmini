@@ -41,6 +41,7 @@
 
 /* Image Card (Result) */
 .image-card {
+  position: relative;
   border-radius: 16rpx;
   overflow: hidden;
   box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
@@ -171,6 +172,10 @@
 
 .label-after {
   right: 20rpx;
+}
+
+.label-result {
+  left: 20rpx;
 }
 
 /* Footer Actions */

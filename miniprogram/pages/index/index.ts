@@ -45,7 +45,7 @@ Page({
   // 拍照或选图
   showActionSheet() {
     wx.showActionSheet({
-      itemList: ['从相册选择', '拍摄照片'],
+      itemList: ['Choose from Album', 'Take Photo'],
       success: (res) => {
         const source = res.tapIndex === 0 ? 'album' : 'camera';
         this.doChooseImg(source as 'album' | 'camera');
@@ -81,7 +81,7 @@ Page({
   processImage() {
     if (!this.data.selectedImg || this.data.isProcessing) return;
     this.setData({ isProcessing: true });
-    wx.showLoading({ title: '算法运行中...', mask: true });
+    wx.showLoading({ title: 'Processing...', mask: true });
 
     const selectedImg = this.data.selectedImg;
     const MAX_SIDE = 224;

@@ -1,18 +1,6 @@
 <!--pages/result/result.wxml-->
 <view class="container">
   
-  <!-- 1. Result Image Section -->
-  <view class="section-header">
-    <text class="section-title">矫正结果</text>
-  </view>
-  <view class="image-card" style="width: {{displayW}}rpx; height: {{displayH}}rpx;">
-    <image src="{{procImg}}" class="full-img" mode="aspectFill"></image>
-  </view>
-
-  <!-- 3. Comparison Section -->
-  <view class="section-header">
-    <text class="section-title">对比</text>
-  </view>
   <view class="comparison-container" style="width: {{displayW}}rpx; height: {{displayH}}rpx;">
     <!-- Background (Processed Image - Right Side) -->
     <image src="{{procImg}}" class="comp-img bg-img" mode="aspectFill"></image>
@@ -39,16 +27,21 @@
     <view class="label label-after" style="opacity: {{sliderValue < 90 ? 1 : 0}}">Corrected</view>
   </view>
 
-  <!-- 2. Info Section (Moved Bottom) -->
+  <view class="image-card" style="width: {{displayW}}rpx; height: {{displayH}}rpx;">
+    <image src="{{procImg}}" class="full-img" mode="aspectFill"></image>
+    <view class="label label-result">Result</view>
+  </view>
+
+  <!-- 3. Info Section (Moved Bottom) -->
   <view class="info-section">
     <text class="info-text">Original {{imgW}}×{{imgH}}</text>
-    <text class="info-text">使用算法: {{algoName}}</text>
+    <text class="info-text">Algorithm: {{algoName}}</text>
   </view>
 
   <!-- 4. Footer Actions -->
   <view class="footer">
     <button class="btn-primary" bindtap="saveImage" hover-class="hover-btn">
-      <text>保存矫正图</text>
+      <text>Save Corrected Image</text>
     </button>
   </view>
 

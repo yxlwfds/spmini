@@ -4,7 +4,7 @@ Page({
     oriImg: '',
     procImg: '',
     algoName: '',
-    sliderValue: 50, // Percentage 0-100
+    sliderValue: 100, // Percentage 0-100
     imgW: 0,
     imgH: 0,
     displayW: 0,

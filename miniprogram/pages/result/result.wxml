@@ -34,8 +34,17 @@
 
   <!-- 3. Info Section (Moved Bottom) -->
   <view class="info-section">
-    <text class="info-text">Original {{imgW}}×{{imgH}}</text>
-    <text class="info-text">Algorithm: {{algoName}}</text>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="info-label">Resolution</text>
+        <text class="info-value">{{imgW}} × {{imgH}} px</text>
+      </view>
+      <view class="info-divider"></view>
+      <view class="info-row">
+        <text class="info-label">Algorithm</text>
+        <text class="info-value">{{algoName}}</text>
+      </view>
+    </view>
   </view>
 
   <!-- 4. Footer Actions -->

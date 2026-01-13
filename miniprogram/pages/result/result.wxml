@@ -6,7 +6,7 @@
   </view>
 
   <!-- Comparison Slider -->
-  <view class="comparison-container shadow-2xl">
+  <view class="comparison-container">
     <!-- Background (Processed Image - Right Side) -->
     <image src="{{procImg}}" class="comp-img bg-img" mode="aspectFill"></image>
     
@@ -34,11 +34,11 @@
 
   <!-- Actions -->
   <view class="footer">
-    <button class="btn-secondary" bindtap="goBack">
-      <text>Back to Home</text>
+    <button class="btn-secondary" bindtap="goBack" hover-class="hover-btn">
+      <text>🏠 Back Home</text>
     </button>
-    <button class="btn-primary" bindtap="saveImage">
-      <text>Save Result</text>
+    <button class="btn-primary" bindtap="saveImage" hover-class="hover-btn">
+      <text>💾 Save Result</text>
     </button>
   </view>
 </view>

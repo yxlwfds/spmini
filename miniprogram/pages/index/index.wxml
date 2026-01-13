@@ -9,8 +9,9 @@
   <!-- Main Preview Area -->
   <view class="preview-card shadow-lg">
     <image class="preview-image" src="{{selectedImg}}" mode="aspectFill" bindtap="showActionSheet"></image>
-    <view class="preview-overlay" wx:if="{{!selectedImg}}">
-      <text>Tap to Select Image</text>
+    <view class="preview-overlay" wx:if="{{!selectedImg}}" bindtap="showActionSheet">
+      <view class="icon-placeholder">🖼️</view>
+      <text class="text-placeholder">Tap to Select Image</text>
     </view>
   </view>
 
@@ -29,7 +30,7 @@
 
   <!-- Action Buttons -->
   <view class="action-buttons">
-    <button class="btn-secondary" bindtap="showActionSheet">
+    <button class="btn-secondary" bindtap="showActionSheet" hover-class="btn-hover">
       <text>📷 Upload / Take Photo</text>
     </button>
   </view>
@@ -48,8 +49,8 @@
 
   <!-- Start Button -->
   <view class="footer">
-    <button class="btn-primary {{isProcessing ? 'opacity-50' : ''}}" bindtap="processImage" disabled="{{isProcessing}}">
-      {{isProcessing ? 'Processing...' : 'Start Correction'}}
+    <button class="btn-primary {{isProcessing ? 'opacity-50' : ''}}" bindtap="processImage" disabled="{{isProcessing}}" hover-class="btn-hover">
+      {{isProcessing ? 'Processing...' : '✨ Start Correction'}}
     </button>
   </view>
 

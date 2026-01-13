@@ -36,12 +36,12 @@
   <view class="info-section">
     <view class="info-card">
       <view class="info-row">
-        <text class="info-label">Resolution</text>
+        <text class="info-label">📏 Resolution</text>
         <text class="info-value">{{imgW}} × {{imgH}} px</text>
       </view>
       <view class="info-divider"></view>
       <view class="info-row">
-        <text class="info-label">Algorithm</text>
+        <text class="info-label">🧮 Algorithm</text>
         <text class="info-value">{{algoName}}</text>
       </view>
     </view>
@@ -50,7 +50,7 @@
   <!-- 4. Footer Actions -->
   <view class="footer">
     <button class="btn-primary" bindtap="saveImage" hover-class="hover-btn">
-      <text>Save Corrected Image</text>
+      <text>Save Image ⬇</text>
     </button>
   </view>
 

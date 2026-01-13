@@ -1,4 +1,9 @@
 /** pages/result/result.wxss **/
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .container {
   min-height: 100vh;
   background-color: #F7F8FA; /* 页面改为浅灰底，凸显白卡片 */
@@ -8,6 +13,7 @@
   padding: 30rpx;
   box-sizing: border-box;
   padding-bottom: calc(env(safe-area-inset-bottom) + 40rpx);
+  animation: fadeIn 0.5s ease-out; /* 添加进场动画 */
 }
 
 /* Sections */
@@ -51,9 +57,10 @@
 
 .info-card {
   background-color: #FFFFFF;
-  border-radius: 24rpx;
+  border-radius: 16rpx; /*稍微减小圆角以配合边框*/
   padding: 36rpx 40rpx;
   border: none;
+  border-left: 8rpx solid #3b82f6; /* 添加明显的蓝色强调边框 */
   box-shadow: 0 10rpx 30rpx rgba(0, 0, 0, 0.06);
 }
 
@@ -188,9 +195,9 @@
   z-index: 5;
   pointer-events: none;
   transition: opacity 0.2s;
-  background-color: rgba(0,0,0,0.4);
-  backdrop-filter: blur(8px); /* 增加毛玻璃效果 */
-  padding: 6rpx 12rpx; /* 稍微增加内边距 */
+  background-color: rgba(0,0,0,0.5); /* 加深一点背景色 */
+  backdrop-filter: blur(8px);
+  padding: 8rpx 16rpx; /* 加大内边距 */
   border-radius: 8rpx;
 }
 

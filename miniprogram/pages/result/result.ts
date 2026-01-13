@@ -12,6 +12,7 @@ Page({
   },
 
   onLoad(options: any) {
+    console.log('Result Page Loaded - Style Updated v3');
     const w = parseInt(options.w) || 224;
     const h = parseInt(options.h) || 224;
     

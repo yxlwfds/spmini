@@ -1,0 +1,58 @@
+<!--index.wxml-->
+<view class="page-container">
+  <!-- Header / Title -->
+  <view class="header">
+    <text class="title">Color Correction</text>
+    <text class="subtitle">Select an image and algorithm to start</text>
+  </view>
+
+  <!-- Main Preview Area -->
+  <view class="preview-card shadow-lg">
+    <image class="preview-image" src="{{selectedImg}}" mode="aspectFill" bindtap="showActionSheet"></image>
+    <view class="preview-overlay" wx:if="{{!selectedImg}}">
+      <text>Tap to Select Image</text>
+    </view>
+  </view>
+
+  <!-- Demo Images Strip -->
+  <view class="section-title">Demo Images</view>
+  <scroll-view scroll-x="true" class="demo-scroll" enable-flex="true">
+    <view class="demo-list">
+      <block wx:for="{{demoImages}}" wx:key="index">
+        <view class="demo-item {{currentSelectIdx === index ? 'ring-2 ring-primary' : ''}}" bindtap="selectDemo" data-index="{{index}}">
+          <image src="{{item}}" mode="aspectFill" class="demo-thumb"></image>
+          <view wx:if="{{isUserImg[index]}}" class="user-badge">User</view>
+        </view>
+      </block>
+    </view>
+  </scroll-view>
+
+  <!-- Action Buttons -->
+  <view class="action-buttons">
+    <button class="btn-secondary" bindtap="showActionSheet">
+      <text>📷 Upload / Take Photo</text>
+    </button>
+  </view>
+
+  <!-- Algorithm Selector -->
+  <view class="section-title">Select Algorithm</view>
+  <swiper class="algo-swiper" previous-margin="60rpx" next-margin="60rpx" bindchange="onAlgoChange" current="{{0}}">
+    <block wx:for="{{algorithms}}" wx:key="*this">
+      <swiper-item class="algo-item-wrapper">
+        <view class="algo-card {{selectedAlgorithm === item ? 'algo-active' : ''}}">
+          <text class="algo-name">{{item}}</text>
+        </view>
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <!-- Start Button -->
+  <view class="footer">
+    <button class="btn-primary {{isProcessing ? 'opacity-50' : ''}}" bindtap="processImage" disabled="{{isProcessing}}">
+      {{isProcessing ? 'Processing...' : 'Start Correction'}}
+    </button>
+  </view>
+
+  <!-- Hidden Canvas for Processing -->
+  <canvas type="2d" id="algoCanvas" style="width: 224px; height: 224px; position: absolute; left: -9999px;"></canvas>
+</view>

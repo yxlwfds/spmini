@@ -1,0 +1,44 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="algo-name">{{algoName}}</text>
+    <text class="subtitle">Swipe to compare</text>
+  </view>
+
+  <!-- Comparison Slider -->
+  <view class="comparison-container shadow-2xl">
+    <!-- Background (Processed Image - Right Side) -->
+    <image src="{{procImg}}" class="comp-img bg-img" mode="aspectFill"></image>
+    
+    <!-- Foreground (Original Image - Left Side clipped) -->
+    <view class="clipper" style="width: {{sliderValue}}%;">
+      <image src="{{oriImg}}" class="comp-img fg-img" mode="aspectFill"></image>
+    </view>
+
+    <!-- Slider Handle -->
+    <view class="slider-handle" 
+          style="left: {{sliderValue}}%;" 
+          catchtouchstart="onTouchStart" 
+          catchtouchmove="onTouchMove" 
+          catchtouchend="onTouchEnd">
+      <view class="handle-line"></view>
+      <view class="handle-circle">
+        <text class="handle-icon">↔</text>
+      </view>
+    </view>
+
+    <!-- Labels -->
+    <view class="label label-before" style="opacity: {{sliderValue > 10 ? 1 : 0}}">Original</view>
+    <view class="label label-after" style="opacity: {{sliderValue < 90 ? 1 : 0}}">Corrected</view>
+  </view>
+
+  <!-- Actions -->
+  <view class="footer">
+    <button class="btn-secondary" bindtap="goBack">
+      <text>Back to Home</text>
+    </button>
+    <button class="btn-primary" bindtap="saveImage">
+      <text>Save Result</text>
+    </button>
+  </view>
+</view>

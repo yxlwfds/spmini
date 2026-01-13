@@ -1,11 +1,7 @@
 <!--index.wxml-->
 <view class="page-container">
   <!-- Header / Title -->
-  <view class="header">
-    <text class="title">Color Correction</text>
-    <text class="subtitle">Select an image and algorithm to start</text>
-  </view>
-
+  
   <!-- Main Preview Area -->
   <view class="preview-card shadow-lg">
     <image class="preview-image" src="{{selectedImg}}" mode="aspectFill" bindtap="showActionSheet"></image>
@@ -31,7 +27,8 @@
   <!-- Action Buttons -->
   <view class="action-buttons">
     <view class="btn-secondary" bindtap="showActionSheet" hover-class="btn-hover">
-      <text>📷 Take Photo</text>
+      <view class="icon-placeholder">📷</view>
+      <text class="text-placeholder">Take Photo</text>
     </view>
   </view>
 

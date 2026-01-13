@@ -30,9 +30,9 @@
 
   <!-- Action Buttons -->
   <view class="action-buttons">
-    <button class="btn-secondary" bindtap="showActionSheet" hover-class="btn-hover">
-      <text>📷 Upload / Take Photo</text>
-    </button>
+    <view class="btn-secondary" bindtap="showActionSheet" hover-class="btn-hover">
+      <text>📷 Take Photo</text>
+    </view>
   </view>
 
   <!-- Algorithm Selector -->
@@ -49,9 +49,9 @@
 
   <!-- Start Button -->
   <view class="footer">
-    <button class="btn-primary {{isProcessing ? 'opacity-50' : ''}}" bindtap="processImage" disabled="{{isProcessing}}" hover-class="btn-hover">
+    <view class="btn-primary {{isProcessing ? 'opacity-50 disabled' : ''}}" bindtap="processImage" hover-class="btn-hover">
       {{isProcessing ? 'Processing...' : '✨ Start Correction'}}
-    </button>
+    </view>
   </view>
 
   <!-- Hidden Canvas for Processing -->

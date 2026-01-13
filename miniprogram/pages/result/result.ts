@@ -5,13 +5,29 @@ Page({
     procImg: '',
     algoName: '',
     sliderValue: 50, // Percentage 0-100
+    imgW: 0,
+    imgH: 0,
+    displayW: 0,
+    displayH: 0
   },
 
   onLoad(options: any) {
+    const w = parseInt(options.w) || 224;
+    const h = parseInt(options.h) || 224;
+    
+    // Calculate display size (fit to roughly 650rpx width)
+    const factor = 650 / w;
+    const displayW = 650;
+    const displayH = h * factor;
+
     this.setData({
       oriImg: decodeURIComponent(options.ori || ''),
       procImg: decodeURIComponent(options.proc || ''),
-      algoName: options.algo || 'Correction'
+      algoName: options.algo || 'Correction',
+      imgW: w,
+      imgH: h,
+      displayW,
+      displayH
     });
   },
 

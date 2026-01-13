@@ -1,55 +1,90 @@
 /** pages/result/result.wxss **/
 .container {
   min-height: 100vh;
-  background-color: var(--bg-color);
+  background-color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 40rpx 32rpx;
+  padding: 30rpx;
   box-sizing: border-box;
   padding-bottom: calc(env(safe-area-inset-bottom) + 40rpx);
 }
 
-.header {
-  margin-top: 20rpx;
-  margin-bottom: 60rpx;
-  text-align: center;
+/* Sections */
+.section-header {
+  width: 100%;
+  padding: 0 10rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
 }
 
-.algo-name {
-  color: var(--text-main);
-  font-size: 48rpx;
-  font-weight: 800;
-  display: block;
-  letter-spacing: -0.02em;
-  margin-bottom: 12rpx;
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #333;
+  position: relative;
+  padding-left: 20rpx;
 }
 
-.subtitle {
-  color: var(--text-sub);
-  font-size: 30rpx;
+.section-title::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8rpx;
+  height: 32rpx;
+  background-color: var(--primary);
+  border-radius: 4rpx;
+}
+
+/* Image Card (Result) */
+.image-card {
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 30rpx;
+  background-color: #f0f0f0;
+}
+
+.full-img {
+  width: 100%;
+  height: 100%;
   display: block;
-  font-weight: 400;
+}
+
+/* Info Section */
+.info-section {
+  width: 100%;
+  padding: 0 10rpx;
+  margin-bottom: 40rpx;
+}
+
+.info-text {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 8rpx;
+  font-family: monospace;
 }
 
 /* Comparison Slider */
 .comparison-container {
   position: relative;
-  width: 224px; /* Fixed size as per requirement */
-  height: 224px;
-  border-radius: 32rpx;
+  border-radius: 16rpx;
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  border: 8rpx solid white;
-  margin-bottom: 60rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  margin-bottom: 40rpx;
+  background-color: #f0f0f0;
 }
 
 .comp-img {
   position: absolute;
   top: 0;
   left: 0;
-  width: 224px;
-  height: 224px;
+  width: 100%;
+  height: 100%;
   display: block;
 }
 
@@ -69,7 +104,7 @@
 }
 
 .fg-img {
-  width: 224px; /* Must maintain full width to align correctly */
+  /* Width/Height are set inline in WXML to match container */
   max-width: unset;
 }
 
@@ -79,7 +114,7 @@
   top: 0;
   bottom: 0;
   width: 60rpx;
-  margin-left: -30rpx; /* Center the handle */
+  margin-left: -30rpx;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -90,86 +125,71 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 4rpx;
-  background-color: white;
-  box-shadow: 0 0 8px rgba(0,0,0,0.3);
+  width: 2rpx;
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 4px rgba(0,0,0,0.3);
 }
 
 .handle-circle {
-  width: 72rpx;
-  height: 72rpx;
-  background-color: white;
+  width: 60rpx;
+  height: 60rpx;
+  background-color: rgba(255, 255, 255, 0.95);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.15);
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
   z-index: 11;
-  border: 4rpx solid #f1f5f9;
+  backdrop-filter: blur(4px);
 }
 
 .handle-icon {
   color: var(--primary);
-  font-size: 32rpx;
+  font-size: 28rpx;
   font-weight: 800;
 }
 
 /* Labels */
 .label {
   position: absolute;
-  bottom: 24rpx;
+  bottom: 20rpx;
   color: white;
-  font-size: 24rpx;
-  font-weight: 700;
-  text-shadow: 0 2rpx 4rpx rgba(0,0,0,0.6);
+  font-size: 22rpx;
+  font-weight: 600;
+  text-shadow: 0 1rpx 3rpx rgba(0,0,0,0.8);
   z-index: 5;
   pointer-events: none;
   transition: opacity 0.2s;
-  background-color: rgba(0,0,0,0.3);
-  padding: 4rpx 12rpx;
-  border-radius: 8rpx;
-  backdrop-filter: blur(4px);
+  background-color: rgba(0,0,0,0.4);
+  padding: 4rpx 10rpx;
+  border-radius: 6rpx;
 }
 
 .label-before {
-  left: 24rpx;
+  left: 20rpx;
 }
 
 .label-after {
-  right: 24rpx;
+  right: 20rpx;
 }
 
 /* Footer Actions */
 .footer {
-  margin-top: auto;
   width: 100%;
-  display: flex;
-  gap: 32rpx;
-  padding-bottom: 20rpx;
-}
-
-.btn-primary, .btn-secondary {
-  flex: 1;
-  height: 108rpx;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 24rpx;
-  font-weight: 700;
-  font-size: 32rpx;
-  transition: all 0.2s;
+  margin-top: auto;
 }
 
 .btn-primary {
+  width: 100% !important;
   background: var(--gradient-primary);
   color: white;
+  border-radius: 40rpx; /* Rounder as per typical simple UI */
+  font-weight: 600;
+  font-size: 32rpx;
+  padding: 24rpx 0;
   box-shadow: var(--shadow-blue);
   border: none;
-}
-
-.btn-secondary {
-  background-color: white;
-  color: var(--text-main);
-  border: 2rpx solid #e2e8f0;
-  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

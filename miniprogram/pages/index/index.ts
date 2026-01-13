@@ -83,28 +83,38 @@ Page({
     this.setData({ isProcessing: true });
     wx.showLoading({ title: '算法运行中...', mask: true });
 
-    const query = wx.createSelectorQuery();
-    query.select('#algoCanvas').fields({ node: true }).exec((res) => {
-      if (!res[0]) {
-        wx.hideLoading();
-        this.setData({ isProcessing: false });
-        wx.showToast({ title: 'Canvas not found', icon: 'none' });
-        return;
-      }
-      
-      const canvas = res[0].node;
-      const ctx = canvas.getContext('2d');
-      const SIZE = 224; // 论文要求的固定尺寸
-      canvas.width = SIZE; canvas.height = SIZE;
+    const selectedImg = this.data.selectedImg;
+    const MAX_SIDE = 224;
 
-      const img = canvas.createImage();
-      img.src = this.data.selectedImg;
-      
-      img.onload = () => {
-        ctx.drawImage(img, 0, 0, SIZE, SIZE);
-        const imageData = ctx.getImageData(0, 0, SIZE, SIZE);
-        const data = imageData.data;
-        const algo = this.data.selectedAlgorithm;
+    wx.getImageInfo({
+      src: selectedImg,
+      success: (info) => {
+        const maxSide = Math.max(info.width, info.height) || 1;
+        const scale = MAX_SIDE / maxSide;
+        const targetW = Math.max(1, Math.round(info.width * scale));
+        const targetH = Math.max(1, Math.round(info.height * scale));
+
+        const query = wx.createSelectorQuery();
+        query.select('#algoCanvas').fields({ node: true }).exec((res) => {
+          if (!res[0]) {
+            wx.hideLoading();
+            this.setData({ isProcessing: false });
+            wx.showToast({ title: 'Canvas not found', icon: 'none' });
+            return;
+          }
+          
+          const canvas = res[0].node;
+          const ctx = canvas.getContext('2d');
+          canvas.width = targetW; canvas.height = targetH;
+
+          const img = canvas.createImage();
+          img.src = selectedImg;
+          
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+            const imageData = ctx.getImageData(0, 0, targetW, targetH);
+            const data = imageData.data;
+            const algo = this.data.selectedAlgorithm;
 
         let g = [1, 1, 1]; // R, G, B 增益
         
@@ -157,30 +167,38 @@ Page({
         }
         ctx.putImageData(imageData, 0, 0);
 
-        wx.canvasToTempFilePath({
-          canvas,
-          destWidth: SIZE, destHeight: SIZE,
-          success: (resFile) => {
+            wx.canvasToTempFilePath({
+              canvas,
+              destWidth: targetW, destHeight: targetH,
+              success: (resFile) => {
+                wx.hideLoading();
+                this.setData({ isProcessing: false });
+                // 跳转至对比页
+                wx.navigateTo({
+                  url: `/pages/result/result?ori=${encodeURIComponent(selectedImg)}&proc=${encodeURIComponent(resFile.tempFilePath)}&algo=${algo}&w=${targetW}&h=${targetH}`
+                });
+              },
+              fail: (err) => {
+                 wx.hideLoading();
+                 this.setData({ isProcessing: false });
+                 wx.showToast({ title: 'Export failed', icon: 'none' });
+                 console.error(err);
+              }
+            });
+          };
+          
+          img.onerror = (err) => {
             wx.hideLoading();
             this.setData({ isProcessing: false });
-            // 跳转至对比页
-            wx.navigateTo({
-              url: `/pages/result/result?ori=${encodeURIComponent(this.data.selectedImg)}&proc=${encodeURIComponent(resFile.tempFilePath)}&algo=${algo}`
-            });
-          },
-          fail: (err) => {
-             wx.hideLoading();
-             this.setData({ isProcessing: false });
-             wx.showToast({ title: 'Export failed', icon: 'none' });
-             console.error(err);
+            wx.showToast({ title: 'Load image failed', icon: 'none' });
+            console.error(err);
           }
         });
-      };
-      
-      img.onerror = (err) => {
+      },
+      fail: (err) => {
         wx.hideLoading();
         this.setData({ isProcessing: false });
-        wx.showToast({ title: 'Load image failed', icon: 'none' });
+        wx.showToast({ title: 'Get image info failed', icon: 'none' });
         console.error(err);
       }
     });

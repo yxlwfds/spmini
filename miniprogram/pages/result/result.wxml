@@ -1,18 +1,25 @@
 <!--pages/result/result.wxml-->
 <view class="container">
-  <view class="header">
-    <text class="algo-name">{{algoName}}</text>
-    <text class="subtitle">Swipe to compare</text>
+  
+  <!-- 1. Result Image Section -->
+  <view class="section-header">
+    <text class="section-title">矫正结果</text>
+  </view>
+  <view class="image-card" style="width: {{displayW}}rpx; height: {{displayH}}rpx;">
+    <image src="{{procImg}}" class="full-img" mode="aspectFill"></image>
   </view>
 
-  <!-- Comparison Slider -->
-  <view class="comparison-container">
+  <!-- 3. Comparison Section -->
+  <view class="section-header">
+    <text class="section-title">对比</text>
+  </view>
+  <view class="comparison-container" style="width: {{displayW}}rpx; height: {{displayH}}rpx;">
     <!-- Background (Processed Image - Right Side) -->
     <image src="{{procImg}}" class="comp-img bg-img" mode="aspectFill"></image>
     
     <!-- Foreground (Original Image - Left Side clipped) -->
     <view class="clipper" style="width: {{sliderValue}}%;">
-      <image src="{{oriImg}}" class="comp-img fg-img" mode="aspectFill"></image>
+      <image src="{{oriImg}}" class="comp-img fg-img" mode="aspectFill" style="width: {{displayW}}rpx; height: {{displayH}}rpx;"></image>
     </view>
 
     <!-- Slider Handle -->
@@ -32,13 +39,17 @@
     <view class="label label-after" style="opacity: {{sliderValue < 90 ? 1 : 0}}">Corrected</view>
   </view>
 
-  <!-- Actions -->
+  <!-- 2. Info Section (Moved Bottom) -->
+  <view class="info-section">
+    <text class="info-text">Original {{imgW}}×{{imgH}}</text>
+    <text class="info-text">使用算法: {{algoName}}</text>
+  </view>
+
+  <!-- 4. Footer Actions -->
   <view class="footer">
-    <button class="btn-secondary" bindtap="goBack" hover-class="hover-btn">
-      <text>🏠 Back Home</text>
-    </button>
     <button class="btn-primary" bindtap="saveImage" hover-class="hover-btn">
-      <text>💾 Save Result</text>
+      <text>保存矫正图</text>
     </button>
   </view>
+
 </view>

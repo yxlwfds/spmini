@@ -29,3 +29,8 @@ miniprogram/
    - 导入后，点击编译即可在模拟器中看到效果。
    - 首页可选择 Demo 图片或上传本地图片。
    - 滑动选择算法后点击 "Start Correction"。
+
+## 常见问题
+
+### 结果页无法滚动
+如果拍照后原图过高导致页面需要滚动，但结果页无法滚动，检查 `miniprogram/pages/result/result.json` 是否配置了 `disableScroll: true`。将其改为 `false` 或移除该配置即可恢复页面滚动。

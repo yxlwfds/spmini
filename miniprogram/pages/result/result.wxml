@@ -44,6 +44,11 @@
         <text class="info-label">🧮 Algorithm</text>
         <text class="info-value">{{algoName}}</text>
       </view>
+      <view class="info-divider"></view>
+      <view class="info-row">
+        <text class="info-label">⏱️ Time</text>
+        <text class="info-value">{{time}} ms</text>
+      </view>
     </view>
   </view>
 

@@ -83,6 +83,8 @@ Page({
     this.setData({ isProcessing: true });
     wx.showLoading({ title: 'Processing...', mask: true });
 
+    const startTime = Date.now();
+
     const selectedImg = this.data.selectedImg;
     const MAX_SIDE = 224;
 
@@ -171,11 +173,12 @@ Page({
               canvas,
               destWidth: targetW, destHeight: targetH,
               success: (resFile) => {
+                const duration = Date.now() - startTime; // Use local variable from closure
                 wx.hideLoading();
                 this.setData({ isProcessing: false });
                 // 跳转至对比页
                 wx.navigateTo({
-                  url: `/pages/result/result?ori=${encodeURIComponent(selectedImg)}&proc=${encodeURIComponent(resFile.tempFilePath)}&algo=${algo}&w=${targetW}&h=${targetH}`
+                  url: `/pages/result/result?ori=${encodeURIComponent(selectedImg)}&proc=${encodeURIComponent(resFile.tempFilePath)}&algo=${algo}&w=${targetW}&h=${targetH}&time=${duration}`
                 });
               },
               fail: (err) => {

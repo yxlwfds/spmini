@@ -3,5 +3,5 @@
   "navigationBarTitleText": "Correction Result",
   "navigationBarBackgroundColor": "#F7F8FA",
   "navigationBarTextStyle": "black",
-  "disableScroll": true
+  "disableScroll": false
 }

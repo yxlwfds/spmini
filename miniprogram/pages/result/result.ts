@@ -4,6 +4,7 @@ Page({
     oriImg: '',
     procImg: '',
     algoName: '',
+    time: '0',
     sliderValue: 100, // Percentage 0-100
     imgW: 0,
     imgH: 0,
@@ -24,6 +25,7 @@ Page({
     this.setData({
       oriImg: decodeURIComponent(options.ori || ''),
       procImg: decodeURIComponent(options.proc || ''),
+      time: options.time || '0',
       algoName: options.algo || 'Correction',
       imgW: w,
       imgH: h,
